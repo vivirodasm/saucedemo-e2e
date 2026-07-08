@@ -1,0 +1,15 @@
+Feature: Login de usuarios en Saucedemo # features/login_locked_user.feature:1
+
+  Scenario: Login con usuario bloqueado                                                        # features/login_locked_user.feature:3
+    Given el usuario abre la pagina de Saucedemo en Playwright                                 # features/steps/saucedemo_steps.py:5
+    When intenta iniciar sesion con usuario "locked_out_user" y clave "secret_sauce"           # features/steps/saucedemo_steps.py:10
+    Then deberia ver el mensaje de error "Epic sadface: Sorry, this user has been locked out." # features/steps/saucedemo_steps.py:25
+
+Feature: Ordenamiento de productos en Saucedemo # features/product_sorting.feature:1
+
+  Scenario: Ordenar productos por precio de menor a mayor                               # features/product_sorting.feature:3
+    Given el usuario abre la pagina de Saucedemo en Playwright                          # features/steps/saucedemo_steps.py:5
+    When inicia sesion en Playwright con usuario "standard_user" y clave "secret_sauce" # features/steps/saucedemo_steps.py:17
+    And ordena los productos por precio de menor a mayor                                # features/steps/saucedemo_steps.py:31
+    Then los productos deberian mostrarse ordenados ascendentemente por precio          # features/steps/saucedemo_steps.py:36
+

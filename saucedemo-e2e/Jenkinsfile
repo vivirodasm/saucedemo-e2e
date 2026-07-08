@@ -1,0 +1,51 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Ejecucion Serenity') {
+            steps {
+                dir('serenity-java') {
+                    //bat 'mvn clean verify'
+                    bat 'C:\\Tools\\Apache\\Maven\\apache-maven-3.9.16\\bin\\mvn.cmd clean verify'
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'serenity-java/target/site/serenity/**', allowEmptyArchive: true
+                }
+            }
+        }
+
+        stage('Ejecucion Playwright') {
+            steps {
+                dir('playwright-python') {
+                    bat '''
+                    py -3.11 --version
+                    py -3.11 -m venv venv
+                    call venv\\Scripts\\activate.bat
+                    pip install -r requirements.txt
+                    playwright install
+                    behave -f behave_html_formatter:HTMLFormatter -o reports/playwright-report.html
+                    '''
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'playwright-python/reports/**', allowEmptyArchive: true
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Ejecucion finalizada'
+        }
+    }
+}
