@@ -10,21 +10,21 @@ pipeline {
 
         stage('Ejecucion Serenity') {
             steps {
-                dir('serenity-java') {
+                dir('saucedemo-e2e/serenity-java') {
                     //bat 'mvn clean verify'
                     bat 'C:\\Tools\\Apache\\Maven\\apache-maven-3.9.16\\bin\\mvn.cmd clean verify'
                 }
             }
             post {
                 always {
-                    archiveArtifacts artifacts: 'serenity-java/target/site/serenity/**', allowEmptyArchive: true
+                    archiveArtifacts artifacts: 'saucedemo-e2e/serenity-java/target/site/serenity/**', allowEmptyArchive: true
                 }
             }
         }
 
         stage('Ejecucion Playwright') {
             steps {
-                dir('playwright-python') {
+                dir('saucedemo-e2e/playwright-python') {
                     bat '''
                     py -3.11 --version
                     py -3.11 -m venv venv
@@ -37,7 +37,7 @@ pipeline {
             }
             post {
                 always {
-                    archiveArtifacts artifacts: 'playwright-python/reports/**', allowEmptyArchive: true
+                    archiveArtifacts artifacts: 'saucedemo-e2e/playwright-python/reports/**', allowEmptyArchive: true
                 }
             }
         }
