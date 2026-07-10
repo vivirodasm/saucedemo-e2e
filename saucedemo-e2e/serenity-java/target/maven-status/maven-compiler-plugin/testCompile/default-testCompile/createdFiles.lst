@@ -8,5 +8,6 @@ com\saucedemo\tasks\CompleteCheckout.class
 com\saucedemo\ui\CartPage.class
 com\saucedemo\ui\CheckoutPage.class
 com\saucedemo\tasks\AddProduct.class
+com\saucedemo\tasks\OpenCart.class
 com\saucedemo\stepdefinitions\SaucedemoStepDefinitions.class
 com\saucedemo\ui\LoginPage.class
