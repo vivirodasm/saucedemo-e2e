@@ -22,22 +22,29 @@ pipeline {
             }
         }
 
-        stage('Ejecucion Playwright') {
+       stage('Ejecucion Playwright') {
             steps {
                 dir('saucedemo-e2e/playwright-python') {
                     bat '''
-                    py -3.11 --version
-                    py -3.11 -m venv venv
+                    "C:\\Users\\lifef\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" --version
+
+                    "C:\\Users\\lifef\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m venv venv
+
                     call venv\\Scripts\\activate.bat
-                    pip install -r requirements.txt
-                    playwright install
-                    behave -f behave_html_formatter:HTMLFormatter -o reports/playwright-report.html
+
+                    venv\\Scripts\\python.exe -m pip install --upgrade pip
+                    venv\\Scripts\\python.exe -m pip install -r requirements.txt
+                    venv\\Scripts\\python.exe -m playwright install
+                    venv\\Scripts\\python.exe -m behave -f behave_html_formatter:HTMLFormatter -o reports/playwright-report.html
                     '''
                 }
             }
             post {
                 always {
-                    archiveArtifacts artifacts: 'saucedemo-e2e/playwright-python/reports/**', allowEmptyArchive: true
+                    archiveArtifacts(
+                        artifacts: 'saucedemo-e2e/playwright-python/reports/**',
+                        allowEmptyArchive: true
+                    )
                 }
             }
         }
